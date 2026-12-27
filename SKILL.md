@@ -51,7 +51,9 @@ Install only the tool the current task needs. If a command here fails, read the 
 
 ## Browser control
 
-Find the agent profile, then attach to it. Replace `Profile 1` with its real directory name:
+First run `playwright-cli list`. If a session is already attached, reuse it and do not attach again, because each attach can show the user an approval dialog.
+
+Otherwise, find the agent profile and attach once. Replace `Profile 1` with its real directory name:
 
 ```
 playwright-cli list --all
@@ -76,7 +78,9 @@ playwright-cli tab-select 1
 playwright-cli screenshot
 ```
 
-Refs go stale when the page changes. Prefer snapshots to screenshots: they are text, so models without vision can use them. When finished, run `playwright-cli detach`. It leaves Chrome open.
+Refs go stale when the page changes. Prefer snapshots to screenshots: they are text, so models without vision can use them. Open new pages with `playwright-cli tab-new <url>` in the same session. Stay attached between tasks. Run `playwright-cli detach` only when the user is done with the browser.
+
+If the user wants no approval dialog, point them to "Stop the approval dialog" in the README at https://github.com/Muhammad-Abeer-Siddiqui/pc-control. They set the token themselves. Never read, print or ask for it.
 
 ## Computer control
 
